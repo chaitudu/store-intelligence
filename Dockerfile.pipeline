@@ -1,0 +1,27 @@
+# CV detection pipeline image (Phase 2+)
+# Heavier than API image — includes ultralytics + OpenCV for clip processing.
+FROM python:3.11-slim-bookworm
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    APP_HOME=/app
+
+WORKDIR ${APP_HOME}
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libgl1 \
+    libglib2.0-0 \
+    ffmpeg \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY requirements.txt .
+RUN pip install --upgrade pip && pip install -r requirements.txt
+
+COPY pipeline/ ./pipeline/
+COPY config/ ./config/
+COPY app/models.py ./app/models.py
+
+RUN mkdir -p /app/data/videos /app/data/events
+
+ENTRYPOINT ["python", "-m", "pipeline.detect"]

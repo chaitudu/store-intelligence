@@ -1,0 +1,70 @@
+# Purplle Tech Challenge 2026 — Store Intelligence System
+# Usage: docker compose up --build
+# API: http://localhost:8000/docs
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: store-intelligence-api
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: sqlite+aiosqlite:///./data/store_intelligence.db
+      STORE_LAYOUT_PATH: /app/config/store_layout.json
+      POS_TRANSACTIONS_PATH: /app/data/pos_transactions.csv
+      LOG_LEVEL: INFO
+      # Stale feed threshold (minutes) for GET /health
+      STALE_FEED_MINUTES: "10"
+    volumes:
+      - ./data:/app/data
+      - ./config:/app/config:ro
+      - ./logs:/app/logs
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    restart: unless-stopped
+
+  # Optional: terminal dashboard (Part E) — enable with: docker compose --profile dashboard up
+  dashboard:
+    profiles: ["dashboard"]
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: store-intelligence-dashboard
+    command: ["python", "-m", "dashboard.app"]
+    environment:
+      API_BASE_URL: http://api:8000
+      STORE_ID: STORE_BLR_002
+      REFRESH_SECONDS: "2"
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # Optional: batch detection pipeline (CPU/GPU host-dependent)
+  pipeline:
+    profiles: ["pipeline"]
+    build:
+      context: .
+      dockerfile: Dockerfile.pipeline
+    container_name: store-intelligence-pipeline
+    environment:
+      API_INGEST_URL: http://api:8000/events/ingest
+      STORE_LAYOUT_PATH: /app/config/store_layout.json
+      VIDEO_DIR: /app/data/videos
+      OUTPUT_DIR: /app/data/events
+    volumes:
+      - ./data:/app/data
+      - ./config:/app/config:ro
+      - ./pipeline:/app/pipeline:ro
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  store_data:

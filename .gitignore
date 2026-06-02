@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+env/
+
+# Data & models (challenge footage — do not commit)
+data/videos/
+data/raw/
+*.mp4
+*.avi
+weights/
+runs/
+*.pt
+yolov8n.pt
+
+# Database & outputs
+*.db
+*.sqlite3
+data/events/*.jsonl
+!data/sample/
+
+# IDE & OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Test & coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Logs
+logs/
+*.log
+
+# Env secrets
+.env
+.env.local

@@ -1,0 +1,65 @@
+{
+  "reference_resolution": { "width": 1920, "height": 1080 },
+  "stores": [
+    {
+      "store_id": "STORE_BLR_002",
+      "store_name": "Brigade Bangalore",
+      "legacy_pos_id": "ST1008",
+      "open_hours": { "start": "10:00", "end": "22:00", "timezone": "Asia/Kolkata" },
+      "cameras": [
+        {
+          "camera_id": "CAM_ENTRY_01",
+          "role": "entry",
+          "zones": ["ENTRY_LINE"]
+        },
+        {
+          "camera_id": "CAM_FLOOR_01",
+          "role": "floor",
+          "zones": ["SKINCARE", "MAKEUP", "FRAGRANCE"]
+        },
+        {
+          "camera_id": "CAM_BILLING_01",
+          "role": "billing",
+          "zones": ["BILLING"]
+        }
+      ],
+      "zones": [
+        {
+          "zone_id": "ENTRY_LINE",
+          "label": "Store Entry Threshold",
+          "camera_id": "CAM_ENTRY_01",
+          "polygon": [[0, 480], [1920, 480], [1920, 1080], [0, 1080]],
+          "entry_line": { "p1": [120, 580], "p2": [1800, 580], "inbound_direction": "down" }
+        },
+        {
+          "zone_id": "SKINCARE",
+          "label": "Skincare Aisle",
+          "camera_id": "CAM_FLOOR_01",
+          "polygon": [[0, 0], [700, 0], [700, 1080], [0, 1080]],
+          "dwell_threshold_sec": 10
+        },
+        {
+          "zone_id": "MAKEUP",
+          "label": "Makeup Aisle",
+          "camera_id": "CAM_FLOOR_01",
+          "polygon": [[700, 0], [1250, 0], [1250, 1080], [700, 1080]],
+          "dwell_threshold_sec": 10
+        },
+        {
+          "zone_id": "FRAGRANCE",
+          "label": "Fragrance Aisle",
+          "camera_id": "CAM_FLOOR_01",
+          "polygon": [[1250, 0], [1920, 0], [1920, 1080], [1250, 1080]],
+          "dwell_threshold_sec": 10
+        },
+        {
+          "zone_id": "BILLING",
+          "label": "Billing Counter",
+          "camera_id": "CAM_BILLING_01",
+          "polygon": [[400, 200], [1520, 200], [1520, 950], [400, 950]],
+          "is_queue_zone": true
+        }
+      ]
+    }
+  ]
+}
